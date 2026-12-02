@@ -1,0 +1,10 @@
+"company_id","company_name","starting_revenue","ending_revenue","revenue_growth_percent","starting_opm","ending_opm","opm_change_percentage_points","average_opm","loss_making_quarters","quarters_available","revenue_growth_rank","average_opm_rank"
+1,"Gallantt Ispat Ltd.",218.0,950.0,335.78,6.0,9.0,3.0,9.23,0,13,1,9
+4,"JSW Steel Ltd",19264.0,44584.0,131.44,23.0,18.0,-5.0,20.85,1,13,2,4
+6,"Shyam Metalics & Energy Ltd",1335.0,2941.0,120.30,20.0,10.0,-10.0,18.23,0,13,3,6
+5,"Sarda Energy & Minerals Ltd",548.0,1001.0,82.66,24.0,24.0,0.0,27.46,0,13,4,2
+7,"Steel Authority of India Ltd",16925.0,29712.0,75.55,11.0,13.0,2.0,15.31,1,13,5,7
+3,"Jindal Steel & Power Ltd",8149.0,12250.0,50.33,29.0,19.0,-10.0,25.08,0,13,6,3
+8,"Tata Metaliks Ltd",520.0,755.0,45.19,21.0,12.0,-9.0,12.69,0,13,7,8
+9,"Tata Steel Ltd",38940.0,55682.0,42.99,16.0,8.0,-8.0,18.46,2,13,8,5
+2,"Godawari Power & Ispat Ltd",967.0,1291.0,33.51,24.0,28.0,4.0,28.23,0,13,9,1
