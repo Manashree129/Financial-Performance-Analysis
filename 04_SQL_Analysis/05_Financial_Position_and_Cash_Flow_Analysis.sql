@@ -1018,19 +1018,19 @@ SELECT
     f.financial_year,
 
     SUM(f.value) FILTER (
-        WHERE f.metric = 'CFO'
+        WHERE f.metric = 'Cash from Operating Activity'
     ) AS operating_cash_flow,
 
     SUM(f.value) FILTER (
-        WHERE f.metric = 'CFI'
+        WHERE f.metric = 'Cash from Investing Activity'
     ) AS investing_cash_flow,
 
     SUM(f.value) FILTER (
-        WHERE f.metric = 'CFF'
+        WHERE f.metric = 'Cash from Financing Activity'
     ) AS financing_cash_flow,
 
     SUM(f.value) FILTER (
-        WHERE f.metric = 'Net CF'
+        WHERE f.metric = 'Net Cash Flow'
     ) AS net_cash_flow
 
 FROM fact_cash_flow f
