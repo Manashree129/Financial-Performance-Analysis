@@ -1327,9 +1327,8 @@ ORDER BY b.financial_year;
 -- QUERY 8.2: Generate a financial health observation summary.
 
 WITH balance_sheet_data AS (
-
     SELECT
-        f.financial_year,
+        f.reporting_date AS financial_year,
 
         MAX(f.value) FILTER (
             WHERE f.metric = 'Borrowings'
@@ -1344,15 +1343,15 @@ WITH balance_sheet_data AS (
         ON f.company_id = c.company_id
 
     WHERE c.company_name = 'Shyam Metalics & Energy Ltd'
+      AND EXTRACT(MONTH FROM f.reporting_date) = 3
 
-    GROUP BY f.financial_year
+    GROUP BY f.reporting_date
 ),
 
 ratio_data AS (
-
     SELECT
         f.financial_year,
-        f.roce,
+        f.roce_percent AS roce,
         f.cash_conversion_cycle
 
     FROM fact_ratios f
@@ -1363,16 +1362,15 @@ ratio_data AS (
 ),
 
 cash_flow_data AS (
-
     SELECT
         f.financial_year,
 
         SUM(f.value) FILTER (
-            WHERE f.metric = 'CFO'
+            WHERE f.metric = 'Cash from Operating Activity'
         ) AS cfo,
 
         SUM(f.value) FILTER (
-            WHERE f.metric = 'CFI'
+            WHERE f.metric = 'Cash from Investing Activity'
         ) AS cfi
 
     FROM fact_cash_flow f
@@ -1385,7 +1383,6 @@ cash_flow_data AS (
 ),
 
 financial_health AS (
-
     SELECT
         b.financial_year,
         b.borrowings,
@@ -1406,7 +1403,6 @@ financial_health AS (
 
 SELECT
     financial_year,
-
     borrowings,
     total_assets,
     roce,
@@ -1415,38 +1411,28 @@ SELECT
     cfi,
 
     CASE
-        WHEN cfo < 0
-            THEN 'Negative operating cash flow'
-        WHEN cfo > 0
-            THEN 'Positive operating cash flow'
+        WHEN cfo < 0 THEN 'Negative operating cash flow'
+        WHEN cfo > 0 THEN 'Positive operating cash flow'
         ELSE 'Operating cash flow unavailable or zero'
     END AS operating_cash_flow_status,
 
     CASE
-        WHEN roce IS NULL
-            THEN 'ROCE unavailable'
-        WHEN roce < 10
-            THEN 'Lower reported ROCE'
-        WHEN roce < 20
-            THEN 'Moderate reported ROCE'
+        WHEN roce IS NULL THEN 'ROCE unavailable'
+        WHEN roce < 10 THEN 'Lower reported ROCE'
+        WHEN roce < 20 THEN 'Moderate reported ROCE'
         ELSE 'Higher reported ROCE'
     END AS roce_observation,
 
     CASE
-        WHEN cash_conversion_cycle IS NULL
-            THEN 'Cash conversion cycle unavailable'
-        WHEN cash_conversion_cycle < 0
-            THEN 'Negative cash conversion cycle'
+        WHEN cash_conversion_cycle IS NULL THEN 'Cash conversion cycle unavailable'
+        WHEN cash_conversion_cycle < 0 THEN 'Negative cash conversion cycle'
         ELSE 'Positive cash conversion cycle'
     END AS working_capital_observation,
 
     CASE
-        WHEN cfi < 0 AND cfo > 0 AND ABS(cfi) > cfo
-            THEN 'Investing outflow exceeds CFO'
-        WHEN cfi < 0 AND cfo > 0
-            THEN 'CFO exceeds investing outflow'
-        WHEN cfi IS NULL OR cfo IS NULL
-            THEN 'Insufficient cash flow data'
+        WHEN cfi < 0 AND cfo > 0 AND ABS(cfi) > cfo THEN 'Investing outflow exceeds CFO'
+        WHEN cfi < 0 AND cfo > 0 THEN 'CFO exceeds investing outflow'
+        WHEN cfi IS NULL OR cfo IS NULL THEN 'Insufficient cash flow data'
         ELSE 'Review investing and operating cash flows'
     END AS investment_cash_flow_observation
 
